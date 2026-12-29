@@ -1,0 +1,161 @@
+/* ==========================================================================
+   style.css  -  how everything LOOKS (colours, fonts, sizes, layout)
+   You rarely need to touch this file. To add projects, edit index.html.
+   ========================================================================== */
+
+@font-face { font-family: Montserrat; font-weight: 400; font-display: swap; src: url(fonts/montserrat-regular.woff2) format("woff2"); }
+@font-face { font-family: Montserrat; font-weight: 700; font-display: swap; src: url(fonts/montserrat-bold.woff2) format("woff2"); }
+@font-face { font-family: Montserrat; font-weight: 900; font-display: swap; src: url(fonts/montserrat-black.woff2) format("woff2"); }
+
+/* ---------- Colours and spacing: change one here and it changes everywhere ---------- */
+:root {
+  --purple: #5a4291;
+  --background: #1b1b1b;
+  --strip: #232323;       /* the lighter bars behind EXPERIENCE, GAMES, MORE */
+  --divider: #232323;     /* the dashed lines between projects */
+  --text: #ffffff;
+  --button-hover: #c2c4c2;
+  --button-hover-text: #0c120c;
+
+  --space: 40px;          /* empty space above and below every project */
+  --gap: 20px;            /* space between the parts of a project: tags, text, video, button */
+  --small-gap: 8px;       /* between two tags, and between a picture and its caption */
+
+  /* Tags and buttons: the height and side padding are fixed, the width follows the word */
+  --tag-height: 30px;     --tag-padding: 14px;     --tag-text: 14px;
+  --button-height: 44px;  --button-padding: 22px;  --button-text: 20px;
+
+  --page: 940px;          /* width of the content */
+  --video-width: 551px;
+  --video-height: 344px;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+body { background: var(--background); color: var(--text); font: 400 16px/1.67 Montserrat, sans-serif; text-align: center; min-width: 980px; }
+
+ul { list-style: none; }
+img, video { display: block; }
+
+/* ---------- Purple bars at the top and bottom ---------- */
+.top, .bottom { display: flex; justify-content: center; align-items: center; width: 960px; margin: 0 auto; background: var(--purple); }
+.top { height: 94px; margin-bottom: 24px; border-radius: 0 0 15px 15px; }
+.top h1 { font-size: 50px; line-height: 1; font-weight: 900; text-shadow: 0 5px 0 rgba(0, 0, 0, .298); }
+.bottom { gap: 12px; height: 77px; margin-bottom: 4px; border-radius: 15px; }
+.bottom img { width: 40px; height: 40px; object-fit: contain; }
+.bottom img[alt="Sketchfab"] { padding: 4px; }   /* this file has no empty edge, the other two do */
+
+/* ---------- Section titles: EXPERIENCE, GAMES in C++, MORE ---------- */
+.strip { display: flex; justify-content: center; align-items: center; gap: 12px; height: 93px; background: var(--strip); font-size: 45px; line-height: 1; font-weight: 900; }
+.strip small { font-size: 24px; }
+.strip mark { display: flex; align-items: center; height: 40px; padding: 0 14px; font-size: 24px; color: inherit; background: var(--purple); border-radius: 15px; }
+
+/* ---------- Things every project uses ---------- */
+.tags { display: flex; justify-content: center; gap: var(--small-gap); }
+.tags li { display: flex; align-items: center; height: var(--tag-height); padding: 0 var(--tag-padding); font-size: var(--tag-text); line-height: 1; white-space: nowrap; background: var(--purple); border-radius: 15px; }
+
+h3 { font-size: 35px; line-height: 1.2; font-weight: 900; }
+h3 img { height: 48px; margin: 0 auto; }
+.text p + p { margin-top: 1em; }
+
+.button { display: inline-flex; justify-content: center; align-items: center; gap: 10px; height: var(--button-height); padding: 0 var(--button-padding); font-size: var(--button-text); line-height: 1; font-weight: 700; white-space: nowrap; color: var(--text); text-decoration: none; background: var(--purple); border-radius: 15px; transition: background .2s, color .2s; }
+.button:hover { background: var(--button-hover); color: var(--button-hover-text); }
+.button.github::after { content: ""; width: 1em; height: 1em; background: url(media/github-button.svg) center / contain no-repeat; }
+
+.picture { border: 4px solid #000; border-radius: 20px; object-fit: cover; }
+
+/* Every project has the same space above and below.
+   The dashed line appears by itself between two projects. */
+article { position: relative; width: var(--page); margin: 0 auto; padding: var(--space) 0; }
+article + article::before { content: ""; position: absolute; top: -2px; left: 50%; width: 980px; height: 4px; translate: -50% 0; background: repeating-linear-gradient(90deg, var(--divider) 0 8px, transparent 8px 12px); }
+
+/* ---------- Layout 1: "job"  (everything centred, picture below text) ---------- */
+.job { display: flex; flex-direction: column; align-items: center; gap: var(--gap); }
+.job h3 { font-size: 30px; }
+.job .date { margin-top: calc(var(--small-gap) - var(--gap)); font-weight: 900; }
+.job .text { width: 463px; }
+.job .picture { max-width: 491px; height: auto; }
+
+/* ---------- Layout 2: "project"  (text left, video right) ----------
+   The tags line up with the top of the video, the button with the title. */
+.project { display: grid; grid-template: "tags media" auto "text media" 1fr "button title" auto / 1fr var(--video-width); gap: var(--gap); }
+.project .tags { grid-area: tags; }
+.project .text { grid-area: text; }
+.project .button { grid-area: button; place-self: center; }
+.project .video, .project .picture { grid-area: media; width: var(--video-width); height: var(--video-height); }
+.project h3 { grid-area: title; align-self: center; }
+
+/* ---------- Layout 3: "wide"  (centred text, big pictures or videos below) ---------- */
+.wide { display: flex; flex-direction: column; align-items: center; gap: var(--gap); }
+.wide .text { max-width: 586px; }
+.wide figure { width: var(--video-width); }
+.wide figcaption { margin-top: var(--small-gap); }
+.wide .video, .wide .picture { width: 100%; height: var(--video-height); }
+.wide .row { display: grid; grid-template-columns: 1fr 259px 259px; gap: var(--gap); width: 100%; }
+.wide .row figure { width: auto; }
+.wide .row .video, .wide .row .picture { height: 259px; }
+.wide .panorama { width: 886px; }
+.wide .panorama .video { height: 305px; }
+.wide .panorama.slim .video { height: 241px; }   /* for extra wide recordings */
+.wide .panorama figcaption { width: 477px; margin-inline: auto; }
+
+/* ---------- Videos ---------- */
+.video { position: relative; overflow: hidden; background: #212121; border: 4px solid #000; border-radius: 20px; cursor: pointer; }
+.video video { width: 100%; height: 100%; object-fit: cover; }
+.video button { position: absolute; border: 0; background: none center / contain no-repeat; cursor: pointer; opacity: 0; transition: opacity .2s; }
+.video .play { inset: 0; margin: auto; width: 82px; height: 82px; background-image: url(media/icon-pause.svg); }
+.video .sound { right: 0; bottom: 0; width: 51px; height: 44px; background-size: 40px; background-image: url(media/icon-sound-off.svg); }
+.video.paused .play { background-image: url(media/icon-play.svg); }
+.video.sound-on .sound { background-image: url(media/icon-sound-on.svg); }
+.video:hover .play, .video.paused .play, .video button:focus-visible { opacity: .8; }
+.video:hover .sound, .video .sound:focus-visible { opacity: 1; }
+
+/* ---------- Round arrow on phones ---------- */
+.to-top { display: none; }
+
+/* ==========================================================================
+   PHONES  (same rules, smaller numbers)
+   ========================================================================== */
+@media (max-width: 750px) {
+  :root {
+    --space: 28px;
+    --gap: 12px;
+    --small-gap: 6px;
+    --tag-height: 22px;     --tag-padding: 8px;      --tag-text: 11px;
+    --button-height: 34px;  --button-padding: 16px;  --button-text: 16px;
+    --page: 280px;
+    --video-width: 280px;
+    --video-height: 177px;
+  }
+  body { min-width: 0; font-size: 13px; }
+
+  .top, .bottom { width: 300px; border-radius: 15px; }
+  .top { height: 48px; margin: 10px auto 16px; }
+  .top h1 { font-size: 27px; }
+  .bottom { height: 57px; margin-bottom: 10px; }
+
+  .strip { gap: 8px; height: 68px; font-size: 30px; }
+  .strip small { font-size: 18px; }
+  .strip mark { height: 30px; padding: 0 10px; font-size: 18px; }
+
+  h3 { font-size: 22px; }
+  h3 img { height: 28px; }
+  article + article::before { width: 280px; }
+
+
+  .job h3 { font-size: 22px; }
+  .job .text { width: auto; }
+  .job .picture { max-width: 100%; }
+
+  .project { display: flex; flex-direction: column; align-items: center; }
+  .project .button { order: 1; }   /* the button goes last, under the title */
+
+  .wide .row { display: flex; flex-direction: column; }
+  .wide figure, .wide .panorama { width: 100%; }
+  .wide .row .video, .wide .row .picture { height: var(--video-height); }
+  .wide .panorama .video, .wide .panorama.slim .video { height: 132px; }
+  .wide .panorama figcaption { width: auto; }
+
+  .to-top { display: block; position: fixed; right: 20px; bottom: 40px; width: 44px; height: 44px; border: 0; background: url(media/icon-to-top.svg) center / contain no-repeat; opacity: 0; visibility: hidden; transition: opacity .5s, visibility .5s; cursor: pointer; z-index: 5; }
+  .to-top.show { opacity: 1; visibility: visible; }
+}

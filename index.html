@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <script>
+    // Phones get the 320px wide phone layout zoomed to fit, tablets the 980px desktop layout (same as Wix did)
+    if (screen.width < 980) document.querySelector("meta[name=viewport]").content = "width=" + (screen.width <= 750 ? 320 : 980);
+  </script>
+
+  <title>Emily Murad | Game Programmer</title>
+  <meta name="description" content="Emily Murad's portfolio website to showcase previous works as a game developer.">
+  <link rel="canonical" href="https://www.emilymurad.com">
+  <meta property="og:title" content="Emily Murad | Game Programmer">
+  <meta property="og:description" content="Emily Murad's portfolio website to showcase previous works as a game developer.">
+  <meta property="og:url" content="https://www.emilymurad.com">
+  <meta property="og:site_name" content="Emily Murad">
+  <meta property="og:type" content="website">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="google-site-verification" content="eslKs5pwnKD1oRWZ52Ck9wAGq3XcVpfn3YLRr1mDW7w">
+
+  <link rel="icon" type="image/png" href="media/favicon.png">
+  <link rel="apple-touch-icon" href="media/favicon.png">
+  <link rel="preload" href="fonts/montserrat-black.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <header class="top">
+    <h1><span>EMILY MURAD</span></h1>
+  </header>
+
+  <!-- ADDING A PROJECT? See README.md: copy a whole <article> ... </article> block and change the words. -->
+  <main>
+
+    <!-- ==================== EXPERIENCE ==================== -->
+    <section id="experience">
+      <h2 class="strip"><span>EXPERIENCE</span></h2>
+
+      <article class="job" id="twolens">
+        <ul class="tags"><li>Blueprint</li><li>C++</li><li>Unreal Engine 5</li></ul>
+        <h3>Gameplay / tools programmer</h3>
+        <p class="date">September 2026 - Present</p>
+        <div class="text">
+          <p>Developing gameplay systems in Unreal Engine 5 using C++ and Blueprints for a 3D puzzle platformer.</p>
+          <p>My tasks include a character controller with form switching abilities, custom character movement, advanced jumping mechanics, camera behavior, and code refactoring prototypes of existing game mechanics.</p>
+        </div>
+        <img class="picture" src="media/twolens.jpg" alt="TwoLens Games logo" width="491" height="178" loading="lazy">
+        <a class="button" href="https://www.linkedin.com/company/twolens-games/" target="_blank" rel="noopener">TWOLENS</a>
+      </article>
+
+      <article class="job" id="poki">
+        <ul class="tags"><li>Game Design</li><li>QA</li><li>Communication</li></ul>
+        <h3>Game Developer Support Intern</h3>
+        <p class="date">February 2026 - July 2026</p>
+        <div class="text">
+          <p>At this internship I got to review incoming game submissions to check Poki's SDK events integration, quality guidelines, bugs, gameplay, and monetization. Afterwards I'd share clear feedback and suggestions with the developers, and discussed game performance with the team to help improve player experience, engagement, and revenue potential.</p>
+        </div>
+        <img class="picture" src="media/poki.png" alt="Poki logo" width="389" height="251" loading="lazy">
+        <a class="button" href="https://poki.com/" target="_blank" rel="noopener">POKI</a>
+      </article>
+    </section>
+
+
+    <!-- ==================== GAMES-JAVASCRIPT ==================== -->
+    <section id="games-javascript">
+      <h2 class="strip"><span>GAMES</span> <small>in</small> <mark>JavaScript</mark></h2>
+
+      <article class="project" id="scary-taco">
+        <ul class="tags"><li>JavaScript</li><li>Playcanvas</li><li>Solo</li></ul>
+        <div class="text">
+          <p>Make and serve taco's to customers!</p>
+          <p>The taco truck only has one rule, don't serve Otac. However.. the creature loves taco's. It's aware of the rules and decided to use humans to get its way. The health inspector checks whether you obey the taco truck rules.</p>
+          <p>This is an ongoing hobby project.</p>
+        </div>
+        <a class="button" href="https://playcanv.as/p/7449de28/" target="_blank" rel="noopener">PLAY</a>
+        <div class="video"><video src="media/scary-taco.mp4" poster="media/scary-taco.jpg" muted loop playsinline preload="none"></video></div>
+        <h3>SCARY TACO ANOMALY</h3>
+      </article>
+
+      <article class="project" id="poke-the-chill">
+        <ul class="tags"><li>JavaScript</li><li>HTML</li><li>CSS</li></ul>
+        <div class="text">
+          <p>Chill guy never loses his chill.. right?</p>
+          <p>This is a clicker game where you have to keep poking the characters until they lose their chill. Gain coins to get mouse skins, power ups or upgrades for unlocking new characters and more!</p>
+          <p>I collaborated with two engineers and an artist.</p>
+        </div>
+        <a class="button" href="https://azreal74x.github.io/Poke-The-Chill/" target="_blank" rel="noopener">PLAY</a>
+        <div class="video"><video src="media/poke-the-chill.mp4" poster="media/poke-the-chill.jpg" muted loop playsinline preload="none"></video></div>
+        <h3><img src="media/poke-the-chill-title.svg" alt="Poke The Chill"></h3>
+      </article>
+    </section>
+
+
+    <!-- ==================== GAMES-CPP ==================== -->
+    <section id="games-cpp">
+      <h2 class="strip"><span>GAMES</span> <small>in</small> <mark>C++</mark></h2>
+
+      <article class="project" id="custom-2d-engine">
+        <ul class="tags"><li>C++</li><li>SDL</li><li>Solo</li></ul>
+        <div class="text">
+          <p>I developed this engine using C++ and SDL to get a better understanding of how game engines work behind the scenes. This is a simple 2D game engine with reusable systems showcased with two test games.</p>
+          <p>I used the Singleton Pattern for the different managers and a shared Object class to keep the engine organized and reusable.</p>
+        </div>
+        <a class="button github" href="https://github.com/Azreal74x/GameEngine" target="_blank" rel="noopener">CODE</a>
+        <div class="video"><video src="media/custom-2d-engine.mp4" poster="media/custom-2d-engine.jpg" muted loop playsinline preload="none"></video></div>
+        <h3>CUSTOM 2D ENGINE</h3>
+      </article>
+
+      <article class="project" id="turn-based-pvp">
+        <ul class="tags"><li>C++</li><li>SFML</li><li>Solo</li></ul>
+        <div class="text">
+          <p>This is a 2D turn based fighting game where you play against a computer!</p>
+          <p>I focused on object-oriented programming, creating reusable classes for game systems, and using smart pointers for memory management. I also implemented turn based combat with timed enemy actions, randomized behavior, health management, and highscores.</p>
+        </div>
+        <a class="button github" href="https://github.com/Azreal74x/TurnBasedFighter" target="_blank" rel="noopener">CODE</a>
+        <img class="picture" src="media/turn-based-pvp.jpg" alt="Turn Based PVP gameplay" width="543" height="304" loading="lazy">
+        <h3>TURN BASED PVP</h3>
+      </article>
+    </section>
+
+
+    <!-- ==================== GAMES-CSHARP ==================== -->
+    <section id="games-csharp">
+      <h2 class="strip"><span>GAMES</span> <small>in</small> <mark>C#</mark></h2>
+
+      <article class="project" id="dungeon-crawler">
+        <ul class="tags"><li>C#</li><li>Unity</li><li>Solo</li></ul>
+        <div class="text">
+          <p>You're stuck in a dragon filled dungeon, slay your way through the dungeon and find the key to freedom!</p>
+          <p>I developed this project on my own using C#, Unity, and free assets. My main goal was to create a simple 3D dungeon crawler while focusing on the architecture by using reusable components, prefabs, and different design patterns such as strategy and observer.</p>
+        </div>
+        <a class="button github" href="https://github.com/Azreal74x/DungeonCrawler3D" target="_blank" rel="noopener">CODE</a>
+        <div class="video"><video src="media/dungeon-crawler.mp4" poster="media/dungeon-crawler.jpg" muted loop playsinline preload="none"></video></div>
+        <h3>DUNGEON CRAWLER</h3>
+      </article>
+
+      <article class="project" id="pandora-file">
+        <ul class="tags"><li>C#</li><li>Unity</li><li>UDP networking</li></ul>
+        <div class="text">
+          <p>This is an escape room game where you have to use your phone to solve puzzles!</p>
+          <p>I handled the UDP networking, allowing the PC and Mobile phone to communicate and exchange gameplay data in real time. I also worked on the mobile gyroscope inputs, rotation checks, and implementing the gameplay logic to interact with puzzles.</p>
+        </div>
+        <a class="button github" href="https://github.com/Azreal74x/ProjectInnovation2024" target="_blank" rel="noopener">CODE</a>
+        <div class="video"><video src="media/pandora-file.mp4" poster="media/pandora-file.jpg" muted loop playsinline preload="none"></video></div>
+        <h3>THE PANDORA FILE</h3>
+      </article>
+
+      <article class="project" id="monsterville">
+        <ul class="tags"><li>C#</li><li>Unity</li></ul>
+        <div class="text">
+          <p>Have you ever imagined your own monster coming to life? Three elementary school kids had this dream come true! Players can play minigames and take care of the monsters to keep them happy.</p>
+          <p>I developed Tamara's and Jemie's minigames and implemented the sound manager, highscore system, happiness stats, and data saving by using ScriptableObjects to organize and manage game data.</p>
+        </div>
+        <a class="button github" href="https://github.com/Azreal74x/Show-off" target="_blank" rel="noopener">CODE</a>
+        <div class="video"><video src="media/monsterville.mp4" poster="media/monsterville.jpg" muted loop playsinline preload="none"></video></div>
+        <h3>MONSTERVILLE</h3>
+      </article>
+    </section>
+
+
+    <!-- ==================== MORE ==================== -->
+    <section id="more">
+      <h2 class="strip"><span>MORE</span></h2>
+
+      <article class="wide" id="graphics">
+        <ul class="tags"><li>C++</li><li>GLSL</li></ul>
+        <h3>GRAPHICS</h3>
+        <div class="text">
+          <p>These are some shaders I've made. GLSL and implemented in C++ using a custom game engine (MGE).</p>
+        </div>
+        <a class="button github" href="https://github.com/Azreal74x/Graphics" target="_blank" rel="noopener">CODE</a>
+        <div class="row">
+          <figure>
+            <img class="picture" src="media/terrain.jpg" alt="Terrain shader" width="389" height="251" loading="lazy">
+            <figcaption>Terrain using 4 textures: grass, sand, stone and snow in combination with a height and splat map.</figcaption>
+          </figure>
+          <figure>
+            <div class="video"><video src="media/checkerboard.mp4" poster="media/checkerboard.jpg" muted loop playsinline preload="none"></video></div>
+            <figcaption>Moving regular and radial checkerboard patterns.</figcaption>
+          </figure>
+          <figure>
+            <div class="video"><video src="media/specular.mp4" poster="media/specular.jpg" muted loop playsinline preload="none"></video></div>
+            <figcaption>Specular lighting with distance attenuation implemented and adjustable surface roughness.</figcaption>
+          </figure>
+        </div>
+      </article>
+
+      <article class="wide" id="networking">
+        <ul class="tags"><li>C#</li><li>Unity</li><li>TCP</li></ul>
+        <h3>NETWORKING</h3>
+        <div class="text">
+          <p>Two client-server networking projects, starting with a multiplayer chat system and expanding into a multiplayer lobby with synchronized player movement, object serialization, and proximity based communication.</p>
+        </div>
+        <a class="button github" href="https://github.com/Azreal74x/NetworkingTCP" target="_blank" rel="noopener">CODE</a>
+        <figure class="panorama slim">
+          <div class="video"><video src="media/chat-system.mp4" poster="media/chat-system.jpg" muted loop playsinline preload="none"></video></div>
+          <figcaption>A multiplayer chat system with server managed usernames, private messages, and separate chat rooms.</figcaption>
+        </figure>
+        <figure class="panorama">
+          <div class="video"><video src="media/multiplayer-lobby.mp4" poster="media/multiplayer-lobby.jpg" muted loop playsinline preload="none"></video></div>
+          <figcaption>A multiplayer lobby using object serialization to synchronize player movement, avatars, and chat messages, including server side validation and proximity chat.</figcaption>
+        </figure>
+      </article>
+
+      <article class="wide" id="custom-map-mod">
+        <ul class="tags"><li>Unity</li><li>Blender</li></ul>
+        <h3>CUSTOM MAP MOD</h3>
+        <div class="text">
+          <p>This is my local skatepark that I modeled and modded for Skater XL.</p>
+        </div>
+        <a class="button github" href="https://github.com/Azreal74x/SkateparkEnschedeSXL" target="_blank" rel="noopener">INFO</a>
+        <figure>
+          <div class="video"><video src="media/skatepark.mp4" poster="media/skatepark.jpg" muted loop playsinline preload="none"></video></div>
+        </figure>
+      </article>
+    </section>
+
+  </main>
+
+  <footer class="bottom">
+    <a href="https://www.linkedin.com/in/emilymurad" target="_blank" rel="noopener"><img src="media/linkedin.png" alt="LinkedIn"></a>
+    <a href="https://github.com/Azreal74x" target="_blank" rel="noopener"><img src="media/github.png" alt="GitHub"></a>
+    <a href="https://sketchfab.com/azreal74" target="_blank" rel="noopener"><img src="media/sketchfab.png" alt="Sketchfab"></a>
+  </footer>
+
+  <button class="to-top" aria-label="Back to top"></button>
+  <script src="script.js"></script>
+</body>
+</html>
